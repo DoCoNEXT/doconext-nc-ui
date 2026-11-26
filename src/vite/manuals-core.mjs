@@ -6,12 +6,13 @@
  * Plain JavaScript on purpose. An app's vite.config.ts and its vitest load
  * this from node_modules, where Node refuses to strip TypeScript.
  *
- * The manuals are the ones written for Nextcloud Collectives, unchanged:
+ * The manuals are plain Markdown, read as written:
  * `<root>/<language>/<Manual>/Readme.md` is a manual's start page, every other
  * `.md` beside it is a page, and a link is a path from the manual's folder
- * (`[Mappen](Mappen.md#de-map-openen)`). A manual laid out as a section of one
- * collective (`<root>/<language>/<Manual>.md` beside `<Manual>/`) works too;
- * its links may also start at the language folder (`Gebruik/Uren.md`).
+ * (`[Mappen](Mappen.md#de-map-openen)`). The older layout, a manual as a
+ * section beside its folder (`<root>/<language>/<Manual>.md` beside
+ * `<Manual>/`), works too; its links may also start at the language folder
+ * (`Gebruik/Uren.md`).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
@@ -116,9 +117,9 @@ export function readManuals(root, language, manualIds) {
 }
 
 /**
- * The pages in the order the start page links them, which is the order its
- * table gives in Collectives too. A page the start page never links comes
- * after, by name.
+ * The pages in the order the start page links them: its table is the one
+ * place the order lives. A page the start page never links comes after, by
+ * name.
  */
 function orderPages(start, pages, manualId) {
   const order = []
@@ -136,8 +137,9 @@ function orderPages(start, pages, manualId) {
 
 /**
  * The topic a link inside a manual points at, or null when it is no link to a
- * page of the same manual. Links never cross into another manual: the
- * Collectives importer cannot resolve those either.
+ * page of the same manual. Links never cross into another manual: a reader may
+ * be offered one manual and not the other (an app shows its administrator
+ * manual to administrators only), so such a link could lead nowhere.
  * @param {string} href
  * @param {string} manualId
  * @return {string | null}

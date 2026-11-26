@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- README: the manuals behind the help are plain Markdown, no longer written
+  for Nextcloud Collectives (the apps no longer import them into a wiki), and
+  the README says the few rules the help itself needs.
+
 ## 0.2.0 — 2026-11-26
 
 - Help: an app's manuals, written for Nextcloud Collectives, shown inside the

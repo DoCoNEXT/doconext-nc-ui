@@ -217,11 +217,13 @@ name), "Leave settings", "Expand menu" and "Collapse menu"; `label`,
 
 ### Help
 
-An app that has manuals in `docs/manuals/<language>/<Manual>/`, written for
-Nextcloud Collectives, can show them inside itself: a **Help** page in its
-navigation, and a question mark beside a screen that opens the manual at the
-part about that screen, in a panel beside the work. The Markdown stays as it
-is for Collectives; nothing is added to it.
+An app that has manuals in `docs/manuals/<language>/<Manual>/`, plain
+Markdown, can show them inside itself: a **Help** page in its navigation, and
+a question mark beside a screen that opens the manual at the part about that
+screen, in a panel beside the work. The Markdown stays as written; nothing is
+added to it. A page is one file with a one-word name, its title the first
+heading; a link is a path from the manual's own folder and never leads into
+another manual.
 
 **Build.** The `dcnManuals` Vite plugin compiles the manuals into the bundle:
 HTML per page, each a chunk loaded when somebody opens it, with an index of
