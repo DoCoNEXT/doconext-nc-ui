@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- What a click on a file does, chosen by the person: `DcnFileOpenSetting`
+  for the personal settings page, and `openFile`, `readFileOpenAction`,
+  `fileOpenActions`, `fileOpenActionLabel`, `filesUrl` and
+  `FILE_OPEN_DEFAULTS` for the list. Same choices, words and defaults in
+  every app. See the README's "What a click on a file does". New peer
+  dependency: `@nextcloud/router`.
 - README: the manuals behind the help are plain Markdown, no longer written
   for Nextcloud Collectives (the apps no longer import them into a wiki), and
   the README says the few rules the help itself needs.

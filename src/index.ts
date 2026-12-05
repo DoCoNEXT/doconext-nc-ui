@@ -8,6 +8,7 @@ export type { BadgeDot, BadgeTone, CardTag, DcnPrincipal, DcnPrincipalKind, Segm
 export { default as DcnBadge } from './components/DcnBadge.vue'
 export { default as DcnCard } from './components/DcnCard.vue'
 export { default as DcnDialog } from './components/DcnDialog.vue'
+export { default as DcnFileOpenSetting } from './components/DcnFileOpenSetting.vue'
 export { default as DcnHelpButton } from './components/DcnHelpButton.vue'
 export { default as DcnHelpNavigation } from './components/DcnHelpNavigation.vue'
 export { default as DcnHelpPanel } from './components/DcnHelpPanel.vue'
@@ -19,6 +20,9 @@ export { default as DcnPrincipalPicker } from './components/DcnPrincipalPicker.v
 export { default as DcnSegmented } from './components/DcnSegmented.vue'
 export { default as DcnSettingsNavigation } from './components/DcnSettingsNavigation.vue'
 export { default as DcnStat } from './components/DcnStat.vue'
+
+export { FILE_OPEN_DEFAULTS, fileOpenActionLabel, fileOpenActions, filesUrl, openFile, readFileOpenAction } from './fileOpen'
+export type { FileOpenAction, FileOpenGesture, FileOpenHandlers } from './fileOpen'
 
 export { RAIL_CLASS, useNavigationRail } from './composables/useNavigationRail'
 export { useSidebarResize } from './composables/useSidebarResize'

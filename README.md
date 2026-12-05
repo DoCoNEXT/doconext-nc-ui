@@ -171,6 +171,52 @@ placeholders, "Type a name to search", "No matches", "Group", "Team",
 "Loading…", and, with `restricted`, "Type a name to search the allowed
 groups" and "No matches in the allowed groups".
 
+### What a click on a file does
+
+A person chooses what a click on a file's name and a double-click on its row
+do, and every DoCoNEXT list of files offers the same choices, words and
+defaults. Two things are not a choice: a click elsewhere in the row selects
+the file and shows its details, and a folder's name opens the folder.
+
+| Action | Means |
+|---|---|
+| `here` | in the app: its editor when the person may change the file, else a preview (the app's handler) |
+| `files-new-tab` / `files-this-tab` | in Files, by the internal link `/f/{id}`, which opens it as a click on its name in Files does |
+| `local` | on the person's computer (the app's handler); on a device with no mouse or trackpad, in Files instead |
+| `folder` | its folder; offered only to an app that passes `folder` |
+| `details` | select it and show its details (the app's handler) |
+| `nothing` | double-click only: a name that did nothing would read as broken |
+
+The default is `here` for both gestures, in every app (`FILE_OPEN_DEFAULTS`).
+The app stores the person's choice itself, since an app must run without the
+others, and reads it back with `readFileOpenAction`, which turns a value it
+does not offer into the default.
+
+```vue
+<!-- the personal settings page -->
+<DcnFileOpenSetting v-model="prefs.nameClick" gesture="name" />
+<DcnFileOpenSetting v-model="prefs.doubleClick" gesture="doubleClick" folder />
+```
+
+```ts
+// the list
+const action = readFileOpenAction(prefs.nameClick, 'name', { folder: false })
+await openFile(action, file.fileid, {
+  here: () => openHere(file),
+  details: () => select(file),
+  local: () => openLocally(file),
+})
+```
+
+A browser cannot tell whether the desktop app answered, so `local` is never
+a default and the setting says what it needs when it is chosen.
+
+Its words go in the app's catalogue: "Clicking the name of a file",
+"Double-clicking a file", "Open it here", "Open it in Files, in a new tab",
+"Open it in Files, in this tab", "Open it in the app on your computer", "Open
+its folder", "Show its details", "Do nothing", and the hint under the
+computer's app ("This needs the Nextcloud desktop app on your computer, …").
+
 ### Functional settings
 
 Every DoCoNEXT app reaches its settings the same way:
