@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-05
 
 - What a click on a file does, chosen by the person: `DcnFileOpenSetting`
   for the personal settings page, and `openFile`, `readFileOpenAction`,
