@@ -13,7 +13,12 @@ const files = new Set(pack.files.map((file) => file.path))
 const errors = []
 
 // Every target in `exports`, since that is what an app's import resolves to.
-for (const target of Object.values(pkg.exports)) {
+// A target is a path, or conditions (`types`, `default`) each naming one.
+function targets(target) {
+  return typeof target === 'string' ? [target] : Object.values(target).flatMap(targets)
+}
+
+for (const target of Object.values(pkg.exports).flatMap(targets)) {
   const path = target.replace(/^\.\//, '')
   if (!files.has(path)) {
     errors.push(`export target ${path} is not in the package`)
