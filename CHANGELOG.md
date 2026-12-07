@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-12-07
 
 - `DcnField`: a form field with its label above it, a star when required,
   a "Read-only" badge, a hint between label and field and an error under it,
