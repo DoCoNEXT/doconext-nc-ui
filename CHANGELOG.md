@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- `DcnField`: a form field with its label above it, a star when required,
+  a "Read-only" badge, a hint between label and field and an error under it,
+  around a Nextcloud control in its slot. The slot hands the control the
+  `id` its label points at and the `aria-describedby` for the hint and the
+  error. The README's new "Form fields" says which control goes in it:
+  `NcTextField`, `NcInputField` for the date types, `NcSelect` at its own
+  width. New word for the app's catalogue: "Read-only".
+
 ## 0.3.0 — 2026-12-05
 
 - What a click on a file does, chosen by the person: `DcnFileOpenSetting`

@@ -386,6 +386,43 @@ body:has(.dcn-app) > .modal-mask {
 	}
 }
 
+// A form field with its label above it (DcnField). Only the frame around the
+// control: the control itself is Nextcloud's and keeps its own look.
+.dcn-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+
+	&__label {
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	&__required {
+		margin-inline-start: 2px;
+		color: var(--color-error-text);
+		font-weight: 700;
+	}
+
+	&__readonly {
+		margin-inline-start: 6px;
+		vertical-align: middle;
+	}
+
+	&__hint {
+		margin: 0;
+		color: var(--color-text-maxcontrast);
+		font-size: 12px;
+		font-style: italic;
+	}
+
+	&__error {
+		margin: 0;
+		color: var(--color-error-text);
+		font-size: 12px;
+	}
+}
+
 // Row actions stay out of the way of the data until they are reached for.
 .button-vue.dcn-action.dcn-action {
 	color: var(--color-text-maxcontrast);
