@@ -44,7 +44,7 @@ function pointer(clientX: number) {
  * @param options.storage the localStorage to use
  * @param options.appId the app id to configure, or null to leave it unset
  */
-async function load({ innerWidth = 1600, dir = '', storage = fakeStorage(), appId = 'doconext_time' as string | null } = {}) {
+async function load({ innerWidth = 1600, dir = '', storage = fakeStorage(), appId = 'app_one' as string | null } = {}) {
   // Vue's DOM runtime touches document when it loads: load it before the stub.
   await import('vue')
   const root = fakeRoot(dir)
@@ -82,7 +82,7 @@ describe('useSidebarResize', () => {
     resize.nudge(key('ArrowLeft'))
     expect(resize.width.value).toBe(416)
     expect(root.properties.get('--dcn-sidebar-width')).toBe('416px')
-    expect(storage.getItem('doconext_time-sidebar-width')).toBe('416')
+    expect(storage.getItem('app_one-sidebar-width')).toBe('416')
   })
 
   /*
@@ -115,7 +115,7 @@ describe('useSidebarResize', () => {
     resize.nudge(key('ArrowLeft'))
     resize.nudge(key('Enter'))
     expect(root.properties.has('--dcn-sidebar-width')).toBe(false)
-    expect(storage.getItem('doconext_time-sidebar-width')).toBeNull()
+    expect(storage.getItem('app_one-sidebar-width')).toBeNull()
   })
 
   it('follows a drag and remembers where it was let go', async () => {
@@ -130,7 +130,7 @@ describe('useSidebarResize', () => {
     resize.endResize()
     expect(resize.resizing.value).toBe(false)
     expect(root.classes.has('dcn-sidebar-resizing')).toBe(false)
-    expect(storage.getItem('doconext_time-sidebar-width')).toBe('500')
+    expect(storage.getItem('app_one-sidebar-width')).toBe('500')
   })
 
   /*

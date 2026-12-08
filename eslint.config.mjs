@@ -1,7 +1,7 @@
 import { recommended } from '@nextcloud/eslint-config'
 import { defineConfig } from 'eslint/config'
 
-// The house style of the DoCoNEXT apps (from doconext_time): two-space
+// The house style of the DoCoNEXT apps: two-space
 // indentation and the same rules switched off, so a component moved here from
 // an app lints the same.
 export default defineConfig([

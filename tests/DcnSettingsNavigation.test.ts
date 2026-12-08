@@ -78,7 +78,7 @@ describe('DcnSettingsNavigation', () => {
   /*
    * Do:     choose a tab, and the way back, without any `to`.
    * Expect: `select` with the tab's id, and `back`.
-   * Why:    an app without a router (CRM) switches its view on these.
+   * Why:    an app without a router switches its view on these.
    */
   it('emits select and back when nothing carries a to', async () => {
     const w = render()
@@ -120,8 +120,8 @@ describe('DcnSettingsNavigation', () => {
   })
 
   it('takes the app\'s own back label', () => {
-    const w = render({ backLabel: 'Back to the CRM' })
-    expect(w.text()).toContain('Back to the CRM')
+    const w = render({ backLabel: 'Back to the list' })
+    expect(w.text()).toContain('Back to the list')
     expect(w.text()).not.toContain('Leave settings')
   })
 

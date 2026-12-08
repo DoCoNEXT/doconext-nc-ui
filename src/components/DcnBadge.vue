@@ -18,7 +18,7 @@ import type { BadgeDot, BadgeTone } from '../types'
  * `color` is for the categories Nextcloud has no pair for — a pipeline stage,
  * a priority, a record type: the text in that colour on a 13% tint of it, and
  * it replaces `tone`. The contrast is then the app's to keep, so pass a
- * variable the app defines for a light and a dark theme (`var(--crm-blue)`),
+ * variable the app defines for a light and a dark theme (`var(--app-blue)`),
  * not a fixed hex that only holds in one of them.
  */
 withDefaults(defineProps<{

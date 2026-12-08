@@ -77,7 +77,7 @@
   turns in the accent colour. `configure()` takes the app's `t` for the
   package's own words.
 
-- The look, moved out of doconext_time: `styles` (cards, tables, badges,
+- The look, moved out of one of the apps: `styles` (cards, tables, badges,
   segmented choices, stats, dialogs; the resizable details panel) and
   `navigation-rail.css`.
 - Components: `DcnPageTitle`, `DcnCard`, `DcnBadge` (tones, dots),
