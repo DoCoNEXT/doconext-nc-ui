@@ -30,9 +30,6 @@
  * however many navigation components an app happens to have — not in the
  * descendant's own component, even when that component looks like the more
  * "obviously correct" place to keep its own positioning.
- *
- * Ported from doconext_core's src/styles/navigation-rail.css (as is
- * doconext_crm's); Core took it from doconext_finder.
  */
 
 /* Above the breakpoint the rail toggle replaces the library's own, which

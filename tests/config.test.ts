@@ -33,8 +33,8 @@ describe('configure', () => {
 
   it('keys a preference by app', async () => {
     const { configure, storageKey } = await import('../src/config')
-    configure({ appId: 'doconext_time' })
-    expect(storageKey('sidebar-width')).toBe('doconext_time-sidebar-width')
+    configure({ appId: 'app_one' })
+    expect(storageKey('sidebar-width')).toBe('app_one-sidebar-width')
   })
 
   /*
@@ -46,22 +46,22 @@ describe('configure', () => {
     const storage = fakeStorage()
     vi.stubGlobal('window', { localStorage: storage })
 
-    const time = await load()
-    time.configure({ appId: 'doconext_time' })
-    const rail = time.useNavigationRail()
+    const first = await load()
+    first.configure({ appId: 'app_one' })
+    const rail = first.useNavigationRail()
     rail.toggleRail()
     expect(rail.railed.value).toBe(true)
-    expect(storage.getItem('doconext_time-navigation-rail')).toBe('collapsed')
+    expect(storage.getItem('app_one-navigation-rail')).toBe('collapsed')
 
     vi.resetModules()
-    const crm = await load()
-    crm.configure({ appId: 'doconext_crm' })
-    expect(crm.useNavigationRail().railed.value).toBe(false)
+    const second = await load()
+    second.configure({ appId: 'app_two' })
+    expect(second.useNavigationRail().railed.value).toBe(false)
 
     vi.resetModules()
-    const timeAgain = await load()
-    timeAgain.configure({ appId: 'doconext_time' })
-    expect(timeAgain.useNavigationRail().railed.value).toBe(true)
+    const firstAgain = await load()
+    firstAgain.configure({ appId: 'app_one' })
+    expect(firstAgain.useNavigationRail().railed.value).toBe(true)
   })
 
   /*
@@ -82,12 +82,12 @@ describe('configure', () => {
    */
   it('keeps out of the way on a phone', async () => {
     const storage = fakeStorage()
-    storage.setItem('doconext_time-navigation-rail', 'collapsed')
+    storage.setItem('app_one-navigation-rail', 'collapsed')
     vi.stubGlobal('window', { localStorage: storage })
     mobile.value = true
     try {
       const app = await load()
-      app.configure({ appId: 'doconext_time' })
+      app.configure({ appId: 'app_one' })
       const rail = app.useNavigationRail()
       expect(rail.canRail.value).toBe(false)
       expect(rail.railed.value).toBe(false)
@@ -104,7 +104,7 @@ describe('translate', () => {
   it('says its own words in English until the app hands over its t', async () => {
     const config = await import('../src/config')
     expect(config.translate('Loading…')).toBe('Loading…')
-    config.configure({ appId: 'doconext_time', t: (text) => (text === 'Loading…' ? 'Laden…' : text) })
+    config.configure({ appId: 'app_one', t: (text) => (text === 'Loading…' ? 'Laden…' : text) })
     expect(config.translate('Loading…')).toBe('Laden…')
   })
 })

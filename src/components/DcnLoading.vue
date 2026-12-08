@@ -23,8 +23,6 @@ import { translate } from '../config'
  * A button that is busy shows a bare NcLoadingIcon in its icon slot instead;
  * this is for the place the content will appear. Both turn in the accent
  * colour inside `.dcn-app` (see the styles).
- *
- * From DoCoNEXT Core's LoadingState, which Time had copied.
  */
 withDefaults(defineProps<{
   /** What is loading, when that says more than "Loading…". */

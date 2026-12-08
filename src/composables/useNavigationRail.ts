@@ -19,9 +19,6 @@
  *
  * `collapsed` is a module-level singleton rather than a fresh ref per call, so
  * App.vue's NcContent class and the toggle button always agree on live state.
- *
- * Ported from doconext_core (as is doconext_crm's), which took it from
- * doconext_finder.
  */
 import { computed, ref } from 'vue'
 import type { Ref } from 'vue'

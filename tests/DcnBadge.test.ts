@@ -19,10 +19,10 @@ describe('DcnBadge', () => {
    * Why:    a tone's background would cover the colour's tint.
    */
   it('lets a colour replace the tone', () => {
-    const w = mount(DcnBadge, { props: { tone: 'success', color: 'var(--crm-blue)' } })
+    const w = mount(DcnBadge, { props: { tone: 'success', color: 'var(--app-blue)' } })
     expect(w.classes()).toContain('dcn-badge--color')
     expect(w.classes()).not.toContain('dcn-badge--success')
-    expect((w.element as HTMLElement).style.getPropertyValue('--dcn-badge-color')).toBe('var(--crm-blue)')
+    expect((w.element as HTMLElement).style.getPropertyValue('--dcn-badge-color')).toBe('var(--app-blue)')
   })
 
   /*
