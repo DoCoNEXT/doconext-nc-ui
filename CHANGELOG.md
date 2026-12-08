@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- A disabled control inside `DcnField` reads the same whatever its kind:
+  its value in grey at full strength, inside a light 1px frame. Nextcloud
+  draws a disabled text field at 40% opacity, a text area at 70% and a
+  select in the normal text colour without a frame, so on one form the
+  read-only text was the hardest to read and a read-only choice looked
+  editable. Outside a `DcnField` a disabled control keeps Nextcloud's look.
+
 ## 0.4.2 — 2026-12-08
 
 - `DcnBadge` takes `size="small"`: a tag beside a name or a label, such as
