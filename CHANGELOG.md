@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.4.3 — 2026-12-09
+
+- A disabled control inside `DcnField` reads the same whatever its kind:
+  its value in grey at full strength, inside a light 1px frame. Nextcloud
+  draws a disabled text field at 40% opacity, a text area at 70% and a
+  select in the normal text colour without a frame, so on one form the
+  read-only text was the hardest to read and a read-only choice looked
+  editable. Outside a `DcnField` a disabled control keeps Nextcloud's look.
+
+## 0.4.2 — 2026-12-08
+
+- `DcnBadge` takes `size="small"`: a tag beside a name or a label, such as
+  a principal type or "Read-only" — 11px, regular weight, 3px corners.
+  `DcnField`'s "Read-only" badge is one, muted, so it looks like the type
+  tags the apps draw beside a name instead of a status badge. New type:
+  `BadgeSize`.
+
+## 0.4.1 — 2026-12-08
+
+- `DcnField` takes `#labelActions`: something beside the label, outside it,
+  such as a button that explains the field. The label now sits in a row
+  (`.dcn-field__label-row`), which looks the same without actions.
+
+## 0.4.0 — 2026-12-07
+
+- `DcnField`: a form field with its label above it, a star when required,
+  a "Read-only" badge, a hint between label and field and an error under it,
+  around a Nextcloud control in its slot. The slot hands the control the
+  `id` its label points at and the `aria-describedby` for the hint and the
+  error. The README's new "Form fields" says which control goes in it:
+  `NcTextField`, `NcInputField` for the date types, `NcSelect` at its own
+  width. New word for the app's catalogue: "Read-only".
+
 ## 0.3.0 — 2026-12-05
 
 - What a click on a file does, chosen by the person: `DcnFileOpenSetting`

@@ -3,11 +3,12 @@
  * Nextcloud's own components. See README.md.
  */
 export { configure } from './config'
-export type { BadgeDot, BadgeTone, CardTag, DcnPrincipal, DcnPrincipalKind, SegmentedOption, SettingsTab } from './types'
+export type { BadgeDot, BadgeSize, BadgeTone, CardTag, DcnPrincipal, DcnPrincipalKind, SegmentedOption, SettingsTab } from './types'
 
 export { default as DcnBadge } from './components/DcnBadge.vue'
 export { default as DcnCard } from './components/DcnCard.vue'
 export { default as DcnDialog } from './components/DcnDialog.vue'
+export { default as DcnField } from './components/DcnField.vue'
 export { default as DcnFileOpenSetting } from './components/DcnFileOpenSetting.vue'
 export { default as DcnHelpButton } from './components/DcnHelpButton.vue'
 export { default as DcnHelpNavigation } from './components/DcnHelpNavigation.vue'

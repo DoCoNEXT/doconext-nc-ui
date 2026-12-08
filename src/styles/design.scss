@@ -267,6 +267,16 @@ body:has(.dcn-app) > .modal-mask {
 		color: var(--color-text-maxcontrast);
 	}
 
+	// A tag beside a name or a label (DcnBadge's `size="small"`): what the
+	// apps drew by hand for a principal type or "Read-only" before.
+	&--small {
+		gap: 4px;
+		padding: 1px 5px;
+		border-radius: 3px;
+		font-size: 11px;
+		font-weight: 400;
+	}
+
 	// An app's own category colour (DcnBadge's `color`): the text in it, on a
 	// tint of it.
 	&--color {
@@ -383,6 +393,77 @@ body:has(.dcn-app) > .modal-mask {
 		line-height: 28px;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
+	}
+}
+
+// A form field with its label above it (DcnField). Only the frame around the
+// control: the control itself is Nextcloud's and keeps its own look.
+.dcn-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+
+	&__label-row {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	&__label {
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	&__required {
+		margin-inline-start: 2px;
+		color: var(--color-error-text);
+		font-weight: 700;
+	}
+
+	&__readonly {
+		margin-inline-start: 6px;
+		vertical-align: middle;
+	}
+
+	&__hint {
+		margin: 0;
+		color: var(--color-text-maxcontrast);
+		font-size: 12px;
+		font-style: italic;
+	}
+
+	&__error {
+		margin: 0;
+		color: var(--color-error-text);
+		font-size: 12px;
+	}
+}
+
+// A control that cannot be changed reads the same in every field: its value
+// in grey at full strength, inside a light 1px frame. Nextcloud draws the
+// three kinds differently: a disabled text field at 40% opacity, a text area
+// at 70%, and a select at full strength in the normal text colour without a
+// frame (its single-value rule outweighs its own disabled one). Side by side
+// on one form a read-only text was then the hardest to read and a read-only
+// choice looked editable. Only inside a DcnField: a disabled control
+// elsewhere keeps Nextcloud's look. Doubled classes outweigh the components'
+// own scoped rules. A single select's frame is drawn by the input field it
+// searches in, so the same rule frames it.
+.dcn-field {
+	.input-field.input-field--disabled,
+	.textarea.textarea--disabled {
+		opacity: 1;
+		filter: none;
+	}
+
+	.input-field__input:disabled,
+	.textarea__input:disabled {
+		box-shadow: 0 0 0 1px var(--color-border-dark);
+		color: var(--color-text-maxcontrast);
+	}
+
+	.nc-select.v-select.select.vs--disabled.vs--single .vs__selected {
+		color: var(--color-text-maxcontrast);
 	}
 }
 

@@ -97,9 +97,10 @@ own border and shadow.
 |---|---|
 | `DcnPageTitle` | A page's title (h2, 24/32 semibold) |
 | `DcnCard` | A raised surface; `padded` for 16px inside; `tag`: div (default), section, article, aside, li |
-| `DcnBadge` | `tone`: neutral, info, success, warning, muted; `dot`: none, filled, hollow; `color`: an app's own category colour (a themed variable), instead of `tone` |
+| `DcnBadge` | `tone`: neutral, info, success, warning, muted; `dot`: none, filled, hollow; `color`: an app's own category colour (a themed variable), instead of `tone`; `size="small"`: a tag beside a name or a label (a principal type, "Read-only"), grey on grey with `tone="muted"` |
 | `DcnSegmented` | One of several views or filters; `tabs` for a tablist; options may carry a `count` |
 | `DcnStat` | A figure with its caption above it |
+| `DcnField` | A form field with its label above it: star, "Read-only" badge, hint and error around a Nextcloud control in its slot. See "Form fields" |
 | `DcnDialog` | `NcDialog` in the layered arrangement; takes all its props and slots. `:content-scrolls="false"` for content that scrolls a part of itself (the open tab of a dialog with tabs): its root fills the dialog, and that part keeps `overflow-y: auto` with no height of its own |
 | `DcnLoading` | Spinner and a line of text where content will appear (`role="status"`); `label`, `compact`. A busy button keeps a bare `NcLoadingIcon` |
 | `DcnNavigationRailToggle` | Collapses the navigation to icons; labels are the app's translations |
@@ -137,6 +138,46 @@ bottom (`src/styles/sidebar-resize.scss` says why):
 Here `const resize = useSidebarResize()`. Keep `pointercancel`, or a drag the
 browser takes over (a touch scroll, say) never ends. `maxWidth` is the widest
 the current window allows, not a constant.
+
+### Form fields
+
+The fields are Nextcloud's own; the apps put the label above the field
+rather than inside it, with room for a star, a badge and a hint.
+`DcnField` draws that frame and hands the control what ties it to the label:
+
+```vue
+<DcnField :label="t('Name')" required :hint="t('As on the contract')" :error="nameError"
+          v-slot="{ id, describedby }">
+  <NcTextField :id="id" :aria-describedby="describedby" v-model="name" label-outside />
+</DcnField>
+```
+
+Which control goes in the slot:
+
+- **Text, number, e-mail, phone, url:** `NcTextField` with `label-outside`;
+  a longer text `NcTextArea` with `label-outside` and `resize="vertical"`.
+- **Date and date with time:** `NcInputField` with `type="date"` or
+  `type="datetime-local"` and `label-outside`. `NcTextField` refuses those
+  types and points at `NcDateTimePickerNative`, which trades in `Date`
+  objects; `NcInputField` looks the same and keeps the value a string, so
+  what an app stores does not change.
+- **A choice:** `NcSelect` with `:input-id="id"`, at its own width: it asks
+  for at least 260px, which beats an app's scoped rule anyway.
+- **Anything else** (a principal picker, an amount with a currency): put it in
+  the slot and give its input the `id`.
+
+The slot also gives `required` and `invalid` (an error is showing), for a
+control that should carry them itself. One control per `DcnField`: a group
+of radios is a fieldset with a legend. Don't style the control: its frame,
+corners, height and focus ring are Nextcloud's, and a hand-built
+`<input>` with its own border is what this replaces.
+
+Something that belongs beside the label, such as a button that explains the
+field, goes in `#labelActions`: it stands next to the label, outside it.
+A button inside a `<label>` is invalid HTML, and a click on it would focus
+the control.
+
+Its word goes in the app's catalogue: "Read-only".
 
 ### Picking users, groups and Teams
 
