@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.3 — 2026-12-09
 
 - A disabled control inside `DcnField` reads the same whatever its kind:
   its value in grey at full strength, inside a light 1px frame. Nextcloud
