@@ -55,6 +55,20 @@ describe('DcnField', () => {
     expect(w.get('input').attributes('aria-invalid')).toBe('true')
   })
 
+  /*
+   * Do:     put a button in #labelActions.
+   * Expect: it stands beside the label, not inside it.
+   * Why:    a button inside a <label> is invalid HTML, and a click on it would focus the control.
+   */
+  it('puts label actions beside the label, not in it', () => {
+    const w = mount(DcnField, {
+      props: { label: 'Base path' },
+      slots: { labelActions: '<button type="button">?</button>', default: '<input>' },
+    })
+    expect(w.get('label').find('button').exists()).toBe(false)
+    expect(w.get('.dcn-field__label-row').find('button').exists()).toBe(true)
+  })
+
   it('shows the star and the read-only badge only when asked', () => {
     expect(render({}).find('.dcn-field__required').exists()).toBe(false)
     const w = render({ required: true, readonly: true })

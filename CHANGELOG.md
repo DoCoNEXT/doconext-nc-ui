@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `DcnField` takes `#labelActions`: something beside the label, outside it,
+  such as a button that explains the field. The label now sits in a row
+  (`.dcn-field__label-row`), which looks the same without actions.
+
 ## 0.4.0 — 2026-12-07
 
 - `DcnField`: a form field with its label above it, a star when required,

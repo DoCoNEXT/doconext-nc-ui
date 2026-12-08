@@ -172,6 +172,11 @@ of radios is a fieldset with a legend. Don't style the control: its frame,
 corners, height and focus ring are Nextcloud's, and a hand-built
 `<input>` with its own border is what this replaces.
 
+Something that belongs beside the label, such as a button that explains the
+field, goes in `#labelActions`: it stands next to the label, outside it.
+A button inside a `<label>` is invalid HTML, and a click on it would focus
+the control.
+
 Its word goes in the app's catalogue: "Read-only".
 
 ### Picking users, groups and Teams

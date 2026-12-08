@@ -1,10 +1,13 @@
 <template>
   <div class="dcn-field">
-    <label :for="fieldId" class="dcn-field__label">
-      {{ label }}
-      <span v-if="required" class="dcn-field__required" aria-hidden="true">*</span>
-      <DcnBadge v-if="readonly" class="dcn-field__readonly">{{ translate('Read-only') }}</DcnBadge>
-    </label>
+    <div class="dcn-field__label-row">
+      <label :for="fieldId" class="dcn-field__label">
+        {{ label }}
+        <span v-if="required" class="dcn-field__required" aria-hidden="true">*</span>
+        <DcnBadge v-if="readonly" class="dcn-field__readonly">{{ translate('Read-only') }}</DcnBadge>
+      </label>
+      <slot name="labelActions" />
+    </div>
     <p v-if="hint" :id="hintId" class="dcn-field__hint">{{ hint }}</p>
     <slot :id="fieldId"
           :describedby="describedby"
@@ -34,6 +37,11 @@ import { translate } from '../config'
  * `required` and `invalid` are there for a control that should carry them
  * itself. One control per field: a group of radios is a fieldset with a
  * legend, not this.
+ *
+ * `#labelActions` puts something beside the label, outside it: a button that
+ * explains the field ("Show available placeholders"). Not in the label: a
+ * button inside a <label> is invalid HTML and clicking it would also focus the
+ * control.
  */
 const props = defineProps<{
   label: string
