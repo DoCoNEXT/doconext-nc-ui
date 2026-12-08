@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.2 — 2026-12-08
 
 - `DcnBadge` takes `size="small"`: a tag beside a name or a label, such as
   a principal type or "Read-only" — 11px, regular weight, 3px corners.
