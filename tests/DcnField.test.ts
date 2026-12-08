@@ -75,5 +75,7 @@ describe('DcnField', () => {
     expect(w.get('.dcn-field__required').attributes('aria-hidden')).toBe('true')
     expect(w.get('input').attributes('required')).toBeDefined()
     expect(w.get('.dcn-field__readonly').text()).toBe('Read-only')
+    // A tag on the label, as a principal type is, not a status of the field.
+    expect(w.get('.dcn-field__readonly').classes()).toEqual(expect.arrayContaining(['dcn-badge--muted', 'dcn-badge--small']))
   })
 })

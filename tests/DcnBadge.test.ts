@@ -24,4 +24,15 @@ describe('DcnBadge', () => {
     expect(w.classes()).not.toContain('dcn-badge--success')
     expect((w.element as HTMLElement).style.getPropertyValue('--dcn-badge-color')).toBe('var(--crm-blue)')
   })
+
+  /*
+   * Do:     ask for the small size.
+   * Expect: the small class beside the tone.
+   * Why:    a tag beside a name is drawn smaller than a status; the tone
+   *         still picks its colours.
+   */
+  it('draws a small tag', () => {
+    const w = mount(DcnBadge, { props: { tone: 'muted', size: 'small' }, slots: { default: 'Group' } })
+    expect(w.classes()).toEqual(expect.arrayContaining(['dcn-badge--muted', 'dcn-badge--small']))
+  })
 })

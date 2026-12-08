@@ -4,7 +4,7 @@
       <label :for="fieldId" class="dcn-field__label">
         {{ label }}
         <span v-if="required" class="dcn-field__required" aria-hidden="true">*</span>
-        <DcnBadge v-if="readonly" class="dcn-field__readonly">{{ translate('Read-only') }}</DcnBadge>
+        <DcnBadge v-if="readonly" tone="muted" size="small" class="dcn-field__readonly">{{ translate('Read-only') }}</DcnBadge>
       </label>
       <slot name="labelActions" />
     </div>

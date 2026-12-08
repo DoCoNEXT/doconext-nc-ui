@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- `DcnBadge` takes `size="small"`: a tag beside a name or a label, such as
+  a principal type or "Read-only" — 11px, regular weight, 3px corners.
+  `DcnField`'s "Read-only" badge is one, muted, so it looks like the type
+  tags the apps draw beside a name instead of a status badge. New type:
+  `BadgeSize`.
+
 ## 0.4.1 — 2026-12-08
 
 - `DcnField` takes `#labelActions`: something beside the label, outside it,
