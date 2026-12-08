@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1 — 2026-12-08
 
 - `DcnField` takes `#labelActions`: something beside the label, outside it,
   such as a button that explains the field. The label now sits in a row
