@@ -263,6 +263,13 @@ body:has(.dcn-app) > .modal-mask {
 		color: var(--color-success-text);
 	}
 
+	// Something is wrong or about to be destroyed: a missing folder, an
+	// overdue task, a delete waiting for approval.
+	&--error {
+		background-color: var(--color-error);
+		color: var(--color-error-text);
+	}
+
 	&--muted {
 		color: var(--color-text-maxcontrast);
 	}

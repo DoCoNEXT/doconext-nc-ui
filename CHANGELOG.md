@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.4 — 2026-12-09
+
+- `DcnBadge` takes `tone="error"`: Nextcloud's error background and text,
+  for something wrong or about to be destroyed (a missing folder, an
+  overdue task, a delete waiting for approval). `BadgeTone` gains `error`.
+
 ## 0.4.3 — 2026-12-09
 
 - A disabled control inside `DcnField` reads the same whatever its kind:

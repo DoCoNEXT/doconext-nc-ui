@@ -1,5 +1,5 @@
 /** Nextcloud's background + text pairs: neutral grey, primary-light, success, warning, and grey text. */
-export type BadgeTone = 'neutral' | 'info' | 'success' | 'warning' | 'muted'
+export type BadgeTone = 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'muted'
 
 /** A tag beside a name or a label is small; a status keeps the normal size. */
 export type BadgeSize = 'normal' | 'small'
