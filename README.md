@@ -97,7 +97,7 @@ own border and shadow.
 |---|---|
 | `DcnPageTitle` | A page's title (h2, 24/32 semibold) |
 | `DcnCard` | A raised surface; `padded` for 16px inside; `tag`: div (default), section, article, aside, li |
-| `DcnBadge` | `tone`: neutral, info, success, warning, muted; `dot`: none, filled, hollow; `color`: an app's own category colour (a themed variable), instead of `tone`; `size="small"`: a tag beside a name or a label (a principal type, "Read-only"), grey on grey with `tone="muted"` |
+| `DcnBadge` | `tone`: neutral, info, success, warning, error, muted; `dot`: none, filled, hollow; `color`: an app's own category colour (a themed variable), instead of `tone`; `size="small"`: a tag beside a name or a label (a principal type, "Read-only"), grey on grey with `tone="muted"` |
 | `DcnSegmented` | One of several views or filters; `tabs` for a tablist; options may carry a `count` |
 | `DcnStat` | A figure with its caption above it |
 | `DcnField` | A form field with its label above it: star, "Read-only" badge, hint and error around a Nextcloud control in its slot. See "Form fields" |
