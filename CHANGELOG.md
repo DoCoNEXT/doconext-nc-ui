@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.4 — 2026-12-09
 
 - `DcnBadge` takes `tone="error"`: Nextcloud's error background and text,
   for something wrong or about to be destroyed (a missing folder, an
