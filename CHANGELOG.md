@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.5 — 2026-12-11
+
+- A select inside `DcnField` drops NcSelect's own margin (6px above, 4px
+  below), so it lines up with a text, date or time field beside it and
+  sits as far under its label as they do.
+
 ## 0.4.4 — 2026-12-09
 
 - `DcnBadge` takes `tone="error"`: Nextcloud's error background and text,
