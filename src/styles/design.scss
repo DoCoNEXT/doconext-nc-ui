@@ -474,6 +474,15 @@ body:has(.dcn-app) > .modal-mask {
 	}
 }
 
+// A select sits where a text field does. NcSelect brings a margin of its own
+// (6px above, 4px below) that NcTextField and NcInputField do not, so in a
+// row of fields the select stood 6px lower than the field beside it, and
+// under a label 6px further away. The field's gap is the spacing here.
+// Four classes outweigh the library's three.
+.dcn-field .nc-select.v-select.select {
+	margin: 0;
+}
+
 // Row actions stay out of the way of the data until they are reached for.
 .button-vue.dcn-action.dcn-action {
 	color: var(--color-text-maxcontrast);
