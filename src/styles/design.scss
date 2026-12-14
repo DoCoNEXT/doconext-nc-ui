@@ -244,14 +244,15 @@ body:has(.dcn-app) > .modal-mask {
 // The class repeats to outweigh them: three times for the box, five for the
 // states. Its colour is `--dcn-bare-button-color` (the text around it when
 // unset), so a component colours it, and changes that under the mouse, at
-// whatever weight its own rule has.
+// whatever weight its own rule has. Its corners are a button's, which only
+// the focus ring shows: it then follows them as it does round an NcButton.
 .dcn-bare-button.dcn-bare-button.dcn-bare-button {
 	width: auto;
 	min-height: 0;
 	margin: 0;
 	padding: 0;
 	border: 0;
-	border-radius: 0;
+	border-radius: var(--border-radius-element);
 	background: none;
 	box-shadow: none;
 	color: var(--dcn-bare-button-color, inherit);
@@ -273,9 +274,9 @@ body:has(.dcn-app) > .modal-mask {
 		color: var(--dcn-bare-button-color, inherit);
 	}
 
-	// After the states, which it ties: a keyboard still sees where it is.
+	// Nextcloud draws the ring itself, with !important, and keeps it on the
+	// text. After the states, which it ties: it stands clear of the letters.
 	&:focus-visible {
-		outline: 2px solid var(--color-primary-element);
 		outline-offset: 2px;
 	}
 }
