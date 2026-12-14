@@ -109,6 +109,7 @@ draw their own states.
 | `DcnSegmented` | One of several views or filters; `tabs` for a tablist; options may carry a `count` |
 | `DcnStat` | A figure with its caption above it |
 | `DcnField` | A form field with its label above it: star, "Read-only" badge, hint and error around a Nextcloud control in its slot. See "Form fields" |
+| `DcnFileIcon` | A file's type as Files draws it: Nextcloud's own icon for `mime`, never a thumbnail; a mail (.eml, .msg, told by `mime` or by `name`) gets an envelope, as the server has no icon for one; `folder` for a folder (filled, accent colour), with `empty` for its outline; `size` in pixels (20). Decorative, so put the name beside it |
 | `DcnDialog` | `NcDialog` in the layered arrangement; takes all its props and slots. `:content-scrolls="false"` for content that scrolls a part of itself (the open tab of a dialog with tabs): its root fills the dialog, and that part keeps `overflow-y: auto` with no height of its own |
 | `DcnLoading` | Spinner and a line of text where content will appear (`role="status"`); `label`, `compact`. A busy button keeps a bare `NcLoadingIcon` |
 | `DcnNavigationRailToggle` | Collapses the navigation to icons; labels are the app's translations |
