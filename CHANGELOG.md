@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 — 2026-12-14
+
+- `dcn-bare-button`, a class for a `<button>` that reads as text: a name
+  that opens what it names, a column heading that sorts, a bare × in a row.
+  Nextcloud styles every plain button with padding, a minimum height, a
+  margin, a border and a background, and under the mouse and while pressed
+  with rules a component's own class does not outweigh: a name flashed
+  white when clicked. The class outweighs them all, keeps a focus ring for
+  the keyboard and takes its colour from `--dcn-bare-button-color`.
+
 ## 0.4.6 — 2026-12-14
 
 - A select of several values inside `DcnField` also drops NcSelect's own
