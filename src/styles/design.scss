@@ -478,8 +478,11 @@ body:has(.dcn-app) > .modal-mask {
 // (6px above, 4px below) that NcTextField and NcInputField do not, so in a
 // row of fields the select stood 6px lower than the field beside it, and
 // under a label 6px further away. The field's gap is the spacing here.
-// Four classes outweigh the library's three.
-.dcn-field .nc-select.v-select.select {
+// Four classes outweigh the library's three; a select of several values has
+// a rule of its own (`margin-inline: 1px`), which five classes outweigh. That
+// one stuck out of its column by 2px.
+.dcn-field .nc-select.v-select.select,
+.dcn-field .nc-select.v-select.select.vs--multiple {
 	margin: 0;
 }
 

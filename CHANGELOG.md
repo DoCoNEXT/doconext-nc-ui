@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.6 — 2026-12-14
+
+- A select of several values inside `DcnField` also drops NcSelect's own
+  margin (`margin-inline: 1px` for `vs--multiple`), so it is exactly as wide
+  as the fields above and below it instead of 2px wider.
+
 ## 0.4.5 — 2026-12-11
 
 - A select inside `DcnField` drops NcSelect's own margin (6px above, 4px
