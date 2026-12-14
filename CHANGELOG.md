@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 — 2026-12-14
+
+- `DcnFileIcon`: what kind of file a row is, drawn as Nextcloud's Files app
+  draws it. It shows the server's own icon for the mime type
+  (`/core/mimeicon`), so the server's type aliases and an instance's theme
+  apply, and every app shows the same icon for the same file. Never a
+  thumbnail. A mail (.eml, .msg) gets an envelope, because the server has
+  no icon for one; pass `name` so a .msg stored as a plain binary is told
+  too. A folder is drawn by the component: filled and in the accent
+  colour, or an outline with `empty`.
+
 ## 0.5.0 — 2026-12-14
 
 - `dcn-bare-button`, a class for a `<button>` that reads as text: a name
