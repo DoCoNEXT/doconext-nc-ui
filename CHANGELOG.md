@@ -10,6 +10,11 @@
   no icon for one; pass `name` so a .msg stored as a plain binary is told
   too. A folder is drawn by the component: filled and in the accent
   colour, or an outline with `empty`.
+- `dcn-bare-button` has a button's rounded corners again, so its focus ring
+  matches the one round an `NcButton` beside it instead of a square. The ring
+  is Nextcloud's own, which it draws with `!important`: the class's own
+  outline colour never showed and is gone; what it adds is 2px between the
+  ring and the text.
 
 ## 0.5.0 — 2026-12-14
 
