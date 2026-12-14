@@ -93,6 +93,14 @@ Tables are plain `<table class="dcn-table">`: their cells are the app's own,
 and a wrapper would only be in the way. Inside a `DcnCard` a table drops its
 own border and shadow.
 
+A `<button>` that should read as text (a name that opens what it names, a
+column heading that sorts, a bare × in a row) takes `class="dcn-bare-button"`:
+no padding, height, margin, border or background of Nextcloud's, also not
+under the mouse or while it is pressed, and a focus ring for the keyboard. Its
+colour is `--dcn-bare-button-color`, the surrounding text's when unset. A
+button with a look of its own (a chip, a pill, a tab) does not take it: those
+draw their own states.
+
 | Component | What it is |
 |---|---|
 | `DcnPageTitle` | A page's title (h2, 24/32 semibold) |

@@ -235,6 +235,51 @@ body:has(.dcn-app) > .modal-mask {
 	}
 }
 
+// A <button> that reads as text: a name that opens what it names, a column
+// heading that sorts, a bare × or + in a row. Nextcloud styles every plain
+// button with `button:not(.button-vue, …)` rules: padding, a minimum height, a
+// margin, a border and a background, and, at the weight of three `:not()`s and
+// a state (0,4,1), a background of its own under the mouse and a white one
+// while it is pressed. A component's own class weighs less than either.
+// The class repeats to outweigh them: three times for the box, five for the
+// states. Its colour is `--dcn-bare-button-color` (the text around it when
+// unset), so a component colours it, and changes that under the mouse, at
+// whatever weight its own rule has.
+.dcn-bare-button.dcn-bare-button.dcn-bare-button {
+	width: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--dcn-bare-button-color, inherit);
+	font: inherit;
+	cursor: pointer;
+
+	&:disabled {
+		cursor: default;
+	}
+}
+
+.dcn-bare-button.dcn-bare-button.dcn-bare-button.dcn-bare-button.dcn-bare-button {
+	&:hover,
+	&:focus,
+	&:active {
+		background-color: transparent;
+		box-shadow: none;
+		outline: none;
+		color: var(--dcn-bare-button-color, inherit);
+	}
+
+	// After the states, which it ties: a keyboard still sees where it is.
+	&:focus-visible {
+		outline: 2px solid var(--color-primary-element);
+		outline-offset: 2px;
+	}
+}
+
 // Tinted, from Nextcloud's own background + text pairs, which hold their
 // contrast in every theme. A status carries a dot, so it reads without colour
 // being the only difference between neighbours.
