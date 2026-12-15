@@ -242,22 +242,33 @@ body:has(.dcn-app) > .modal-mask {
 // a state (0,4,1), a background of its own under the mouse and a white one
 // while it is pressed. A component's own class weighs less than either.
 // The class repeats to outweigh them: three times for the box, five for the
-// states. Its colour is `--dcn-bare-button-color` (the text around it when
-// unset), so a component colours it, and changes that under the mouse, at
-// whatever weight its own rule has. Its corners are a button's, which only
-// the focus ring shows: it then follows them as it does round an NcButton.
+// states. That weight would also beat the component's own class, so what a
+// component may want of its own it sets as a variable, at whatever weight its
+// own rule has, and the class reads it in every state:
+//   --dcn-bare-button-color       the text around it when unset
+//   --dcn-bare-button-background  none
+//   --dcn-bare-button-padding     0
+//   --dcn-bare-button-margin      0
+//   --dcn-bare-button-min-height  0
+//   --dcn-bare-button-radius      a button's corners, which the focus ring
+//                                 follows as it does round an NcButton
+// Nextcloud's rules set the properties, never the variables, so a value set
+// under :hover shows under the mouse. A fixed size is the component's
+// `min-width`, which the class leaves alone.
 .dcn-bare-button.dcn-bare-button.dcn-bare-button {
 	width: auto;
-	min-height: 0;
-	margin: 0;
-	padding: 0;
+	min-height: var(--dcn-bare-button-min-height, 0);
+	margin: var(--dcn-bare-button-margin, 0);
+	padding: var(--dcn-bare-button-padding, 0);
 	border: 0;
-	border-radius: var(--border-radius-element);
-	background: none;
+	border-radius: var(--dcn-bare-button-radius, var(--border-radius-element));
+	background: var(--dcn-bare-button-background, none);
 	box-shadow: none;
 	color: var(--dcn-bare-button-color, inherit);
 	font: inherit;
 	cursor: pointer;
+	// As NcButton's, so a bare button beside one answers a click the same way.
+	transition: color 0.1s, background-color 0.1s, transform 0.1s;
 
 	&:disabled {
 		cursor: default;
@@ -268,10 +279,16 @@ body:has(.dcn-app) > .modal-mask {
 	&:hover,
 	&:focus,
 	&:active {
-		background-color: transparent;
+		background: var(--dcn-bare-button-background, none);
 		box-shadow: none;
 		outline: none;
 		color: var(--dcn-bare-button-color, inherit);
+	}
+
+	// Pressed, it gives a little, as NcButton does: without Nextcloud's white
+	// there would be nothing to show the click landed.
+	&:active:not(:disabled) {
+		transform: scale(0.985);
 	}
 
 	// Nextcloud draws the ring itself, with !important, and keeps it on the
