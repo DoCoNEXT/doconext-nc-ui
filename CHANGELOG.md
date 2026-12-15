@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0 — 2026-12-15
+
+- `dcn-bare-button` reads its background, padding, margin, minimum height
+  and corners from variables, as it already did its colour:
+  `--dcn-bare-button-background`, `--dcn-bare-button-padding`,
+  `--dcn-bare-button-margin`, `--dcn-bare-button-min-height` and
+  `--dcn-bare-button-radius`. The class outweighs a component's own class, so
+  a component could not give a bare button room around its text or a tint
+  under the mouse; it now sets the variable, also under `:hover`, and the
+  class keeps Nextcloud's own states away. Unset, nothing changes.
+- A bare button gives a little while it is pressed (`scale(0.985)`, 0.1s),
+  as an `NcButton` does. With Nextcloud's white flash gone, nothing showed
+  that a click had landed.
+
 ## 0.6.0 — 2026-12-14
 
 - `DcnFileIcon`: what kind of file a row is, drawn as Nextcloud's Files app

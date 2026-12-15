@@ -96,11 +96,29 @@ own border and shadow.
 A `<button>` that should read as text (a name that opens what it names, a
 column heading that sorts, a bare × in a row) takes `class="dcn-bare-button"`:
 no padding, height, margin, border or background of Nextcloud's, also not
-under the mouse or while it is pressed. The keyboard's focus ring stays
-Nextcloud's, with rounded corners and 2px clear of the text. Its
-colour is `--dcn-bare-button-color`, the surrounding text's when unset. A
-button with a look of its own (a chip, a pill, a tab) does not take it: those
-draw their own states.
+under the mouse or while it is pressed. Pressed, it gives a little, as an
+`NcButton` does (`scale(0.985)`). The keyboard's focus ring stays
+Nextcloud's, with rounded corners and 2px clear of the text. The class
+outweighs a component's own class too, so what a button has of its own it
+sets as a variable, in its own rule and under `:hover` if it changes there:
+
+| Variable | Unset |
+|---|---|
+| `--dcn-bare-button-color` | the surrounding text's colour |
+| `--dcn-bare-button-background` | none |
+| `--dcn-bare-button-padding` | 0 |
+| `--dcn-bare-button-margin` | 0 |
+| `--dcn-bare-button-min-height` | 0 |
+| `--dcn-bare-button-radius` | `--border-radius-element` |
+
+```css
+.crumb { --dcn-bare-button-padding: 0 8px; }
+.crumb:hover { --dcn-bare-button-background: var(--color-background-hover); }
+```
+
+A fixed size is the component's own `min-width`. A button with a look of its
+own at rest (a chip, a pill, a tab, a border) does not take it: those draw
+their own states.
 
 | Component | What it is |
 |---|---|
